@@ -50,6 +50,7 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.OffsetDateTime
 import org.threeten.bp.ZoneId
 import retrofit2.Response
+import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
 internal class ProductionApiV2Test {
@@ -504,6 +505,9 @@ internal class ProductionApiV2Test {
         interceptor.level = HttpLoggingInterceptor.Level.BASIC
         OkHttpClient.Builder()
             .addNetworkInterceptor(interceptor)
+            .connectTimeout(15.seconds)
+            .readTimeout(30.seconds)
+            .callTimeout(60.seconds)
             .build()
     }
 

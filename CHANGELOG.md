@@ -1,5 +1,14 @@
 # Schedule changelog
 
+## NEXT
+
+* Not published yet.
+
+### Changes
+
+* Prevent production tests from failing due to slow server response.
+
+
 ## [v.3.1.0](https://github.com/EventFahrplan/schedule/releases/tag/v.3.1.0)
 
 * Published: 2026-11-13

@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Assertions.fail
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import kotlin.time.Duration.Companion.seconds
 
 internal class ProductionSchemaValidationTest {
 
@@ -56,6 +57,9 @@ internal class ProductionSchemaValidationTest {
         interceptor.level = HttpLoggingInterceptor.Level.BASIC
         OkHttpClient.Builder()
             .addNetworkInterceptor(interceptor)
+            .connectTimeout(15.seconds)
+            .readTimeout(30.seconds)
+            .callTimeout(60.seconds)
             .build()
     }
 
