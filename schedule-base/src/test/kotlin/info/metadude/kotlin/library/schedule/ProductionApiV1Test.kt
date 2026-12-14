@@ -16,6 +16,7 @@ import org.threeten.bp.Duration
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.OffsetDateTime
+import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
 internal class ProductionApiV1Test {
@@ -96,6 +97,9 @@ internal class ProductionApiV1Test {
         interceptor.level = HttpLoggingInterceptor.Level.BASIC
         OkHttpClient.Builder()
             .addNetworkInterceptor(interceptor)
+            .connectTimeout(15.seconds)
+            .readTimeout(30.seconds)
+            .callTimeout(60.seconds)
             .build()
     }
 
