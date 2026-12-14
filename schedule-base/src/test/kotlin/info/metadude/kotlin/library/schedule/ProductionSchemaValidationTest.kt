@@ -17,7 +17,7 @@ internal class ProductionSchemaValidationTest {
 
     private companion object {
         const val SCHEDULE_V1_URL = "https://fahrplan.events.ccc.de/congress/2025/fahrplan/schedules/schedule.json"
-        const val SCHEDULE_V2_URL = "https://hub.test.c3voc.de/api/schedule.v2.json"
+        const val SCHEDULE_V2_URL = ProductionApiV2Test.BASE_URL + ProductionApiV2Test.SCHEDULE_PATH
     }
 
     @ParameterizedTest(name = "{0}")
