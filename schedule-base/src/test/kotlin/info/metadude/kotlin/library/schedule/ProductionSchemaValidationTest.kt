@@ -46,8 +46,18 @@ internal class ProductionSchemaValidationTest {
         val errors = schema.validate(scheduleNode)
 
         assumeTrue(errors.isEmpty()) {
-            val summary = errors.take(10).joinToString("\n") { "${it.instanceLocation}: ${it.message}" }
-            "Skipping: live production JSON at $scheduleUrl has ${errors.size} validation error(s) vs remote $schemaUrl (often drifts). First 10:\n$summary"
+            // Group repeated errors by path without array indices and room names, e.g. /schedule/events/*/slug.
+            val summary = errors
+                .groupingBy { error ->
+                    val location = error.instanceLocation.toString()
+                    val path = location.replace(roomName, "/rooms/*").replace(arrayIndex, "/*")
+                    "$path: ${error.message.removePrefix("$location: ")}"
+                }
+                .eachCount()
+                .entries
+                .sortedByDescending { it.value }
+                .joinToString("\n") { (error, count) -> "${count}x $error" }
+            "Skipping: live production JSON at $scheduleUrl has ${errors.size} validation error(s) vs remote $schemaUrl (often drifts):\n$summary"
         }
     }
 
@@ -59,6 +69,8 @@ internal class ProductionSchemaValidationTest {
             .build()
     }
 
+    private val arrayIndex = Regex("/\\d+(?=/|$)")
+    private val roomName = Regex("/rooms/[^/]+(?=/\\d)")
     private val objectMapper = ObjectMapper()
     private val jsonSchemaFactory = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V6)
 
