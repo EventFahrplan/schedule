@@ -6,6 +6,7 @@
 
 ### Changes
 
+* Support the `DO_NOT_RECORD` flag on events, set when the speakers opted out of recording (schedule v2, beta-2 schema).
 * Prevent production tests from failing due to slow server response.
 
 
