@@ -1,5 +1,6 @@
 package info.metadude.kotlin.library.schedule.v2.models
 
+import info.metadude.kotlin.library.schedule.v2.serializers.EventFlagSerializer
 import info.metadude.kotlin.library.schedule.v2.serializers.EventStateSerializer
 import info.metadude.kotlin.library.schedule.v2.serializers.LocalizableStringSerializer
 import info.metadude.kotlin.library.schedule.v2.serializers.OffsetDateTimeSerializer
@@ -22,6 +23,7 @@ data class PlannedEvent(
     val description: LocalizableString? = null,
     @Serializable(with = ScheduleDurationSerializer::class)
     val duration: ScheduleDuration? = null,
+    val flags: Set<@Serializable(with = EventFlagSerializer::class) EventFlag> = emptySet(),
     @Serializable(with = UuidSerializer::class)
     override val guid: Uuid,
     val image: Image? = null,

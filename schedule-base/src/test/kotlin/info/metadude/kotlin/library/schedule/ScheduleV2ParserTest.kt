@@ -3,6 +3,7 @@ package info.metadude.kotlin.library.schedule
 import com.google.common.truth.Truth.assertThat
 import info.metadude.kotlin.library.schedule.utils.ScheduleV2Parser
 import info.metadude.kotlin.library.schedule.utils.loadJsonFile
+import info.metadude.kotlin.library.schedule.v2.models.EventFlag
 import info.metadude.kotlin.library.schedule.v2.models.EventState
 import info.metadude.kotlin.library.schedule.v2.models.Generator
 import info.metadude.kotlin.library.schedule.v2.models.Image
@@ -244,6 +245,24 @@ internal class ScheduleV2ParserTest {
         val schedule = ScheduleV2Parser.parse(loadJsonFile("schedule_v2_20261019_beta_1_features.json")).schedule
         assertThat(schedule.conference.links).isEmpty()
         assertThat((schedule.events[0] as ScheduledEvent).interpretations).isNull()
+    }
+
+    @Test
+    fun `parse reads beta-2 event flags`() {
+        val json = loadJsonFile("schedule_v2_beta_2_flags.json")
+        val schedule = ScheduleV2Parser.parse(json).schedule
+
+        val optedOut = schedule.events[0] as ScheduledEvent
+        assertThat(optedOut.flags).containsExactly(EventFlag.DO_NOT_RECORD, EventFlag.UNKNOWN)
+
+        val withoutFlags = schedule.events[1] as ScheduledEvent
+        assertThat(withoutFlags.flags).isEmpty()
+
+        val planned = schedule.events[2] as PlannedEvent
+        assertThat(planned.flags).isEmpty()
+
+        val selfRecorded = schedule.events[3] as ScheduledEvent
+        assertThat(selfRecorded.flags).containsExactly(EventFlag.RECORDED)
     }
 
     @Test
