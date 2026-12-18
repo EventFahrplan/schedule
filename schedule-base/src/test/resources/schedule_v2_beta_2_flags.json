@@ -1,0 +1,79 @@
+{
+  "$schema": "https://c3voc.de/schedule/schema2.json#beta-2",
+  "schedule": {
+    "version": "test",
+    "conference": {
+      "acronym": "demo",
+      "title": "Demo",
+      "start": "2025-01-01T00:00:00+01:00",
+      "end": "2025-01-02T00:00:00+01:00",
+      "days": [],
+      "rooms": [
+        {
+          "name": "Saal 1",
+          "guid": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "features": {
+            "recording": "RECORD_BY_DEFAULT"
+          }
+        }
+      ]
+    },
+    "events": [
+      {
+        "type": "TALK",
+        "guid": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "start": "2025-01-01T10:00:00+01:00",
+        "end": "2025-01-01T10:30:00+01:00",
+        "room": {
+          "guid": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+        },
+        "url": "https://example.com/event/opted-out",
+        "title": "Opted out",
+        "subtitle": null,
+        "abstract": null,
+        "flags": [
+          "DO_NOT_RECORD",
+          "SOME_FUTURE_FLAG"
+        ],
+        "participants": [
+          {
+            "guid": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+            "name": "Speaker"
+          }
+        ]
+      },
+      {
+        "type": "TALK",
+        "guid": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        "start": "2025-01-01T11:00:00+01:00",
+        "end": "2025-01-01T11:30:00+01:00",
+        "room": {
+          "guid": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+        },
+        "url": "https://example.com/event/recorded",
+        "title": "Recorded",
+        "subtitle": null,
+        "abstract": null,
+        "participants": []
+      },
+      {
+        "type": "WORKSHOP",
+        "guid": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+        "duration": "PT1H",
+        "state": "SUBMITTED",
+        "url": "https://example.com/event/planned",
+        "title": "Planned",
+        "subtitle": null,
+        "abstract": null,
+        "flags": [],
+        "participants": []
+      }
+    ],
+    "persons": [
+      {
+        "guid": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+        "name": "Speaker"
+      }
+    ]
+  }
+}
