@@ -6,6 +6,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Reference(
+    val languages: List<String>? = null,
+    val mimeType: String? = null,
     @Serializable(with = ReferenceServiceSerializer::class)
     val service: ReferenceService = ReferenceService.UNKNOWN,
     val title: String? = null,

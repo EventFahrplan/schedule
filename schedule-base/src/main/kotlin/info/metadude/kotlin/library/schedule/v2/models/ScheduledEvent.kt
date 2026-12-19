@@ -24,6 +24,7 @@ data class ScheduledEvent(
     @Serializable(with = UuidSerializer::class)
     override val guid: Uuid,
     val image: Image? = null,
+    val interpretations: List<String>? = null,
     val languages: List<String>? = null,
     val links: List<Reference> = emptyList(),
     val location: Location? = null,
