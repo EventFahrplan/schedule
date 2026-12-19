@@ -18,6 +18,7 @@ data class Conference(
     val end: OffsetDateTime,
     val keywords: List<String> = emptyList(),
     val languages: List<String> = emptyList(),
+    val links: List<Reference> = emptyList(),
     val location: Location? = null,
     val logo: Image? = null,
     val meta: JsonObject? = null,
