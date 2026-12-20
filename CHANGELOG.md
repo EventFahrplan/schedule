@@ -6,9 +6,11 @@
 
 ### Changes
 
-* **New API:** Read `interpretations` separately from the languages spoken on stage in schedule v2 JSON.
-  * Read conference links and recognize `INTERPRETATION` and `AUDIO_STREAM` references.
-  * Read optional `languages` and `mimeType` on references.
+* **New API:**
+  * Support the `DO_NOT_RECORD` and `RECORDED` flags on events, set when the speakers opted out of recording resp. independent recording happens for an event (schedule v2, beta-2 schema).
+  * Read `interpretations` separately from the languages spoken on stage in schedule v2 JSON.
+    * Read conference links and recognize `INTERPRETATION` and `AUDIO_STREAM` references.
+    * Read optional `languages` and `mimeType` on references.
 * Prevent production tests from failing due to slow server response.
 
 
