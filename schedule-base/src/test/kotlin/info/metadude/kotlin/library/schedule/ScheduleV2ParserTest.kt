@@ -15,6 +15,7 @@ import info.metadude.kotlin.library.schedule.v2.models.Participant
 import info.metadude.kotlin.library.schedule.v2.models.ParticipantRole
 import info.metadude.kotlin.library.schedule.v2.models.PlannedEvent
 import info.metadude.kotlin.library.schedule.v2.models.RecordingMode
+import info.metadude.kotlin.library.schedule.v2.models.Reference
 import info.metadude.kotlin.library.schedule.v2.models.ReferenceService
 import info.metadude.kotlin.library.schedule.v2.models.ReferenceType
 import info.metadude.kotlin.library.schedule.v2.models.RoomReference
@@ -218,6 +219,31 @@ internal class ScheduleV2ParserTest {
         val person = schedule.persons.single()
         assertThat(person.links.single().type).isEqualTo(ReferenceType.AT_PROTO)
         assertThat(person.links.single().service).isEqualTo(ReferenceService.UNKNOWN)
+    }
+
+    @Test
+    fun `parse reads audio channels and conference links`() {
+        val json = loadJsonFile("schedule_v2_audio_channels.json")
+        val schedule = ScheduleV2Parser.parse(json).schedule
+
+        assertThat(schedule.conference.links).containsExactly(
+            Reference(type = ReferenceType.INTERPRETATION, title = "c3lingo", url = "https://audio.c3lingo.org/")
+        )
+        val scheduled = schedule.events.single() as ScheduledEvent
+        assertThat(scheduled.languages).containsExactly("en")
+        assertThat(scheduled.interpretations).containsExactly("de", "pt-BR", "es", "gsg").inOrder()
+        assertThat(scheduled.links).containsExactly(
+            Reference(type = ReferenceType.AUDIO_STREAM, mimeType = "text/html", url = "https://audio.c3lingo.org/#Saal_1_0_Floor"),
+            Reference(type = ReferenceType.INTERPRETATION, languages = listOf("de"), url = "https://audio.c3lingo.org/#Saal_1_1_DE_EN"),
+            Reference(type = ReferenceType.INTERPRETATION, languages = listOf("pt-BR", "es"), url = "https://audio.c3lingo.org/#Saal_1_2_More"),
+        ).inOrder()
+    }
+
+    @Test
+    fun `parse defaults missing audio channels and conference links`() {
+        val schedule = ScheduleV2Parser.parse(loadJsonFile("schedule_v2_20261019_beta_1_features.json")).schedule
+        assertThat(schedule.conference.links).isEmpty()
+        assertThat((schedule.events[0] as ScheduledEvent).interpretations).isNull()
     }
 
     @Test

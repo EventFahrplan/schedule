@@ -1,0 +1,48 @@
+{
+  "$schema": "https://c3voc.de/schedule/schema2.json#beta-2_wip",
+  "schedule": {
+    "version": "test",
+    "conference": {
+      "acronym": "demo",
+      "title": "Demo",
+      "start": "2026-12-27T09:00:00+01:00",
+      "end": "2026-12-27T18:00:00+01:00",
+      "days": [
+        {
+          "index": 1,
+          "date": "2026-12-27",
+          "start": "2026-12-27T09:00:00+01:00",
+          "end": "2026-12-27T18:00:00+01:00"
+        }
+      ],
+      "rooms": [
+        { "name": "Saal 1", "guid": "aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa" }
+      ],
+      "links": [
+        { "type": "INTERPRETATION", "title": "c3lingo", "languages": null, "url": "https://audio.c3lingo.org/" }
+      ]
+    },
+    "persons": [],
+    "events": [
+      {
+        "type": "TALK",
+        "guid": "bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb",
+        "start": "2026-12-27T10:00:00+01:00",
+        "end": "2026-12-27T10:30:00+01:00",
+        "room": { "guid": "aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa" },
+        "title": "Opening",
+        "subtitle": null,
+        "abstract": null,
+        "url": "https://example.com/opening",
+        "participants": [],
+        "languages": ["en"],
+        "interpretations": ["de", "pt-BR", "es", "gsg"],
+        "links": [
+          { "type": "AUDIO_STREAM", "mimeType": "text/html", "url": "https://audio.c3lingo.org/#Saal_1_0_Floor" },
+          { "type": "INTERPRETATION", "languages": ["de"], "url": "https://audio.c3lingo.org/#Saal_1_1_DE_EN" },
+          { "type": "INTERPRETATION", "languages": ["pt-BR", "es"], "url": "https://audio.c3lingo.org/#Saal_1_2_More" }
+        ]
+      }
+    ]
+  }
+}

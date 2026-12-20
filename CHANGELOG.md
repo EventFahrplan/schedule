@@ -6,6 +6,9 @@
 
 ### Changes
 
+* **New API:** Read `interpretations` separately from the languages spoken on stage in schedule v2 JSON.
+  * Read conference links and recognize `INTERPRETATION` and `AUDIO_STREAM` references.
+  * Read optional `languages` and `mimeType` on references.
 * Prevent production tests from failing due to slow server response.
 
 
