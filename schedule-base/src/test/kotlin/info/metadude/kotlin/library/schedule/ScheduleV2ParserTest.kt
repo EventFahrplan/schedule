@@ -84,7 +84,9 @@ internal class ScheduleV2ParserTest {
         assertThat(scheduledEvent.links.map { it.type to it.service }).containsExactly(
             ReferenceType.UNKNOWN to ReferenceService.FORGEJO,
             ReferenceType.ORIGIN to ReferenceService.UNKNOWN,
+            ReferenceType.FEEDBACK to ReferenceService.UNKNOWN,
         ).inOrder()
+        assertThat(scheduledEvent.links.single { it.type == ReferenceType.FEEDBACK }.url).isEqualTo("https://cfp.cccv.de/38c3/talk/HQCCYH/feedback/")
         assertThat(scheduledEvent.attachments.single().type).isEqualTo(ReferenceType.SLIDES)
 
         val metaEvent = schedule.events[1] as MetaEvent
