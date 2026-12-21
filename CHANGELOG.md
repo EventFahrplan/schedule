@@ -1,5 +1,14 @@
 # Schedule changelog
 
+## NEXT
+
+* Not published yet.
+
+### Changes
+
+* **New API:** Recognize `LIVESTREAM` references to web players in schedule v2 JSON.
+
+
 ## [v.3.2.0](https://github.com/EventFahrplan/schedule/releases/tag/v.3.2.0)
 
 * Published: 2026-12-20

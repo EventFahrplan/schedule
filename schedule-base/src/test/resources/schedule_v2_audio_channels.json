@@ -38,7 +38,8 @@
         "languages": ["en"],
         "interpretations": ["de", "pt-BR", "es", "gsg"],
         "links": [
-          { "type": "AUDIO_STREAM", "mimeType": "text/html", "url": "https://audio.c3lingo.org/#Saal_1_0_Floor" },
+          { "type": "LIVESTREAM", "languages": ["en"], "url": "https://audio.c3lingo.org/#Saal_1" },
+          { "type": "AUDIO_STREAM", "mimeType": "audio/mpeg", "url": "https://example.com/floor.mp3" },
           { "type": "INTERPRETATION", "languages": ["de"], "url": "https://audio.c3lingo.org/#Saal_1_1_DE_EN" },
           { "type": "INTERPRETATION", "languages": ["pt-BR", "es"], "url": "https://audio.c3lingo.org/#Saal_1_2_More" }
         ]
