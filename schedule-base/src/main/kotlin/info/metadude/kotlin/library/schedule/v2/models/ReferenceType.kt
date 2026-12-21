@@ -9,6 +9,7 @@ enum class ReferenceType {
     BOOK,
     FEEDBACK,
     INTERPRETATION,
+    LIVESTREAM,
     MEDIA,
     ORIGIN,
     PAPER,

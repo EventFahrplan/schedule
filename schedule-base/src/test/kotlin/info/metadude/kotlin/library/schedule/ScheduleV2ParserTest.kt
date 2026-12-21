@@ -236,7 +236,8 @@ internal class ScheduleV2ParserTest {
         assertThat(scheduled.languages).containsExactly("en")
         assertThat(scheduled.interpretations).containsExactly("de", "pt-BR", "es", "gsg").inOrder()
         assertThat(scheduled.links).containsExactly(
-            Reference(type = ReferenceType.AUDIO_STREAM, mimeType = "text/html", url = "https://audio.c3lingo.org/#Saal_1_0_Floor"),
+            Reference(type = ReferenceType.LIVESTREAM, languages = listOf("en"), url = "https://audio.c3lingo.org/#Saal_1"),
+            Reference(type = ReferenceType.AUDIO_STREAM, mimeType = "audio/mpeg", url = "https://example.com/floor.mp3"),
             Reference(type = ReferenceType.INTERPRETATION, languages = listOf("de"), url = "https://audio.c3lingo.org/#Saal_1_1_DE_EN"),
             Reference(type = ReferenceType.INTERPRETATION, languages = listOf("pt-BR", "es"), url = "https://audio.c3lingo.org/#Saal_1_2_More"),
         ).inOrder()
